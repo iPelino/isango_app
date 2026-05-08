@@ -32,9 +32,9 @@ class IsangoPlaceholderScreen extends StatelessWidget {
             width: 420,
             padding: const EdgeInsetsGeometry.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: AppColors.cardWhite,
+              color: AppColors.surfaceContainerLowest,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.softBorder),
+              border: Border.all(color: AppColors.outlineVariant),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
