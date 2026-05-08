@@ -135,12 +135,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       setState(() => _isLoading = false);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Account created! Check your email to verify.'),
-          ),
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          AppRoutes.home,
+          (route) => false,
         );
-        // TODO: Navigate to verification screen or home
       }
     });
   }
@@ -250,10 +249,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       'University Email',
                       style: AppTextStyles.label.copyWith(
                         fontWeight: FontWeight.w600,
-                        color:
-                            _emailHasError
-                                ? AppColors.criticalRed
-                                : AppColors.nearBlackInk,
+                        color: _emailHasError
+                            ? AppColors.criticalRed
+                            : AppColors.nearBlackInk,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -266,52 +264,46 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         hintStyle: AppTextStyles.bodyMuted,
                         prefixIcon: Icon(
                           Icons.mail_outline,
-                          color:
-                              _emailHasError
-                                  ? AppColors.criticalRed
-                                  : AppColors.mutedOperationalInk,
+                          color: _emailHasError
+                              ? AppColors.criticalRed
+                              : AppColors.mutedOperationalInk,
                           size: 20,
                         ),
-                        suffixIcon:
-                            _emailHasError
-                                ? Icon(
-                                  Icons.error_outline,
-                                  color: AppColors.criticalRed,
-                                  size: 20,
-                                )
-                                : null,
+                        suffixIcon: _emailHasError
+                            ? Icon(
+                                Icons.error_outline,
+                                color: AppColors.criticalRed,
+                                size: 20,
+                              )
+                            : null,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadii.input),
                           borderSide: BorderSide(
-                            color:
-                                _emailHasError
-                                    ? AppColors.criticalRed
-                                    : AppColors.softBorder,
+                            color: _emailHasError
+                                ? AppColors.criticalRed
+                                : AppColors.softBorder,
                           ),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadii.input),
                           borderSide: BorderSide(
-                            color:
-                                _emailHasError
-                                    ? AppColors.criticalRed
-                                    : AppColors.softBorder,
+                            color: _emailHasError
+                                ? AppColors.criticalRed
+                                : AppColors.softBorder,
                           ),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(AppRadii.input),
                           borderSide: BorderSide(
-                            color:
-                                _emailHasError
-                                    ? AppColors.criticalRed
-                                    : AppColors.logisticsNavy,
+                            color: _emailHasError
+                                ? AppColors.criticalRed
+                                : AppColors.logisticsNavy,
                             width: 2,
                           ),
                         ),
-                        fillColor:
-                            _emailHasError
-                                ? AppColors.criticalRed.withOpacity(0.1)
-                                : const Color(0xFFF4F3FA),
+                        fillColor: _emailHasError
+                            ? AppColors.criticalRed.withOpacity(0.1)
+                            : const Color(0xFFF4F3FA),
                         filled: true,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: AppSpacing.md,
@@ -489,31 +481,30 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       borderRadius: BorderRadius.circular(24),
                     ),
                   ),
-                  child:
-                      _isLoading
-                          ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                Colors.white,
+                  child: _isLoading
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              Colors.white,
+                            ),
+                          ),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Create Account',
+                              style: AppTextStyles.title.copyWith(
+                                color: Colors.white,
                               ),
                             ),
-                          )
-                          : Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                'Create Account',
-                                style: AppTextStyles.title.copyWith(
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.xs),
-                              const Icon(Icons.arrow_forward, size: 18),
-                            ],
-                          ),
+                            const SizedBox(width: AppSpacing.xs),
+                            const Icon(Icons.arrow_forward, size: 18),
+                          ],
+                        ),
                 ),
               ],
             ),

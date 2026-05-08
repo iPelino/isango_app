@@ -101,9 +101,11 @@ class _SignInScreenState extends State<SignInScreen> {
     Future.delayed(const Duration(seconds: 2), () {
       setState(() => _isLoading = false);
       if (mounted) {
-        ScaffoldMessenger.of(
+        Navigator.pushNamedAndRemoveUntil(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Sign in successful!')));
+          AppRoutes.home,
+          (route) => false,
+        );
       }
     });
   }
@@ -185,29 +187,26 @@ class _SignInScreenState extends State<SignInScreen> {
                             hintStyle: AppTextStyles.bodyMuted,
                             prefixIcon: Icon(
                               Icons.mail_outline,
-                              color:
-                                  _emailHasError
-                                      ? AppColors.criticalRed
-                                      : AppColors.mutedOperationalInk,
+                              color: _emailHasError
+                                  ? AppColors.criticalRed
+                                  : AppColors.mutedOperationalInk,
                               size: 20,
                             ),
-                            suffixIcon:
-                                _emailHasError
-                                    ? Icon(
-                                      Icons.error_outline,
-                                      color: AppColors.criticalRed,
-                                      size: 20,
-                                    )
-                                    : null,
+                            suffixIcon: _emailHasError
+                                ? Icon(
+                                    Icons.error_outline,
+                                    color: AppColors.criticalRed,
+                                    size: 20,
+                                  )
+                                : null,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(
                                 AppRadii.input,
                               ),
                               borderSide: BorderSide(
-                                color:
-                                    _emailHasError
-                                        ? AppColors.criticalRed
-                                        : AppColors.softBorder,
+                                color: _emailHasError
+                                    ? AppColors.criticalRed
+                                    : AppColors.softBorder,
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
@@ -215,10 +214,9 @@ class _SignInScreenState extends State<SignInScreen> {
                                 AppRadii.input,
                               ),
                               borderSide: BorderSide(
-                                color:
-                                    _emailHasError
-                                        ? AppColors.criticalRed
-                                        : AppColors.softBorder,
+                                color: _emailHasError
+                                    ? AppColors.criticalRed
+                                    : AppColors.softBorder,
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
@@ -226,10 +224,9 @@ class _SignInScreenState extends State<SignInScreen> {
                                 AppRadii.input,
                               ),
                               borderSide: BorderSide(
-                                color:
-                                    _emailHasError
-                                        ? AppColors.criticalRed
-                                        : AppColors.logisticsNavy,
+                                color: _emailHasError
+                                    ? AppColors.criticalRed
+                                    : AppColors.logisticsNavy,
                                 width: 2,
                               ),
                             ),
@@ -371,24 +368,23 @@ class _SignInScreenState extends State<SignInScreen> {
                           borderRadius: BorderRadius.circular(24),
                         ),
                       ),
-                      child:
-                          _isLoading
-                              ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(
-                                    Colors.white,
-                                  ),
-                                ),
-                              )
-                              : Text(
-                                'Sign In',
-                                style: AppTextStyles.title.copyWith(
-                                  color: Colors.white,
+                      child: _isLoading
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
                                 ),
                               ),
+                            )
+                          : Text(
+                              'Sign In',
+                              style: AppTextStyles.title.copyWith(
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
                   ],
                 ),

@@ -6,6 +6,11 @@ import 'package:isango_app/screens/home/home_screen.dart';
 import 'package:isango_app/screens/saved/saved_screen.dart';
 import 'package:isango_app/screens/settings/settings_screen.dart';
 import 'package:isango_app/screens/submit/submit_screen.dart';
+import 'package:isango_app/screens/calendar/calendar_screen.dart';
+import 'package:isango_app/screens/reminders/reminders_screen.dart';
+import 'package:isango_app/screens/explore/explore_screen.dart';
+import 'package:isango_app/screens/events/events_screen.dart';
+import 'package:isango_app/screens/profile/profile_screen.dart';
 
 import 'core/constants/app_routes.dart';
 import 'core/theme/app_theme.dart';
@@ -27,6 +32,11 @@ class IsangoApp extends StatelessWidget {
         AppRoutes.saved: (context) => const SavedScreen(),
         AppRoutes.submitEvent: (context) => const SubmitScreen(),
         AppRoutes.settings: (context) => const SettingsScreen(),
+        AppRoutes.calendar: (context) => const CalendarScreen(),
+        AppRoutes.reminders: (context) => const RemindersScreen(),
+        AppRoutes.explore: (context) => const ExploreScreen(),
+        AppRoutes.events: (context) => const EventsScreen(),
+        AppRoutes.profile: (context) => const ProfileScreen(),
       },
       onGenerateRoute: (settings) {
         if (settings.name == AppRoutes.eventDetail) {
