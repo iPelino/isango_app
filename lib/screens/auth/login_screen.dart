@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:isango_app/services/auth_service.dart';
 import 'package:isango_app/core/constants/app_routes.dart';
+import 'package:isango_app/core/theme/app_colors.dart';
+import 'package:isango_app/core/theme/app_text_styles.dart';
+import 'package:isango_app/core/utils/validators.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,6 +19,8 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isPasswordVisible = false;
   bool _isLoading = false;
   String? _errorMessage;
+  String? _emailError;
+  String? _passwordError;
 
   @override
   void initState() {
@@ -32,8 +37,22 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _handleLogin() async {
+    // Validate inputs
+    final emailError = Validators.validateUniversityEmail(_emailController.text.trim());
+    final passwordError = Validators.validateStrongPassword(_passwordController.text);
+
     setState(() {
+      _emailError = emailError;
+      _passwordError = passwordError;
       _errorMessage = null;
+    });
+
+    // If validation failed, don't proceed
+    if (emailError != null || passwordError != null) {
+      return;
+    }
+
+    setState(() {
       _isLoading = true;
     });
 
@@ -63,167 +82,336 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                
-                const SizedBox(height: 20),
-                Text(
-                  'Welcome Back',
-                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 420),
+              decoration: BoxDecoration(
+                color: AppColors.surfaceContainerLowest,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.outlineVariant.withOpacity(0.3),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  'Sign in to your account to continue',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Colors.grey[600],
-                      ),
-                ),
-                const SizedBox(height: 40),
-
-                // Email Field
-                Text(
-                  'Email',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: InputDecoration(
-                    hintText: 'Enter your email',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
-                  enabled: !_isLoading,
-                ),
-                const SizedBox(height: 20),
-
-                // Password Field
-                Text(
-                  'Password',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
-                const SizedBox(height: 8),
-                TextField(
-                  controller: _passwordController,
-                  obscureText: !_isPasswordVisible,
-                  decoration: InputDecoration(
-                    hintText: 'Enter your password',
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(8),
+                ],
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Header Section
+                  Text(
+                    'Isango',
+                    style: AppTextStyles.displayLarge.copyWith(
+                      color: AppColors.primaryContainer,
+                      letterSpacing: -0.02 * 32,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 12,
-                    ),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _isPasswordVisible
-                            ? Icons.visibility
-                            : Icons.visibility_off,
-                      ),
-                      onPressed: () {
-                        setState(() {
-                          _isPasswordVisible = !_isPasswordVisible;
-                        });
-                      },
-                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  enabled: !_isLoading,
-                ),
-                const SizedBox(height: 24),
-
-                // Error Message
-                if (_errorMessage != null)
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.red[50],
-                      border: Border.all(color: Colors.red[300]!),
-                      borderRadius: BorderRadius.circular(8),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Welcome back!',
+                    style: AppTextStyles.titleSmall.copyWith(
+                      color: AppColors.onSurface,
                     ),
-                    child: Text(
-                      _errorMessage!,
-                      style: TextStyle(color: Colors.red[700]),
-                    ),
+                    textAlign: TextAlign.center,
                   ),
-                if (_errorMessage != null) const SizedBox(height: 16),
+                  const SizedBox(height: 24),
 
-                // Login Button
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _handleLogin,
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      backgroundColor: Colors.blue,
-                      disabledBackgroundColor: Colors.grey[400],
+                  // Intro Block
+                  Text(
+                    'Sign in to access your personalized campus events feed.',
+                    style: AppTextStyles.bodyMedium.copyWith(
+                      color: AppColors.onSurface,
                     ),
-                    child: _isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor:
-                                  AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          )
-                        : const Text(
-                            'Sign In',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Signing in gives you access to your saved events, RSVPs, and reminders.',
+                    style: AppTextStyles.labelBold.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                      fontSize: 12,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Email Input
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Email Address',
+                        style: AppTextStyles.labelBold.copyWith(
+                          color: AppColors.onSurface,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      TextField(
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        enabled: !_isLoading,
+                        onChanged: (_) {
+                          // Clear email error when user starts typing
+                          if (_emailError != null) {
+                            setState(() {
+                              _emailError = null;
+                            });
+                          }
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'you@university.edu',
+                          prefixIcon: const Icon(Icons.mail_outlined),
+                          prefixIconColor: _emailError != null
+                              ? AppColors.error
+                              : AppColors.outline,
+                          suffixIcon: _emailError != null
+                              ? const Icon(Icons.error_outlined)
+                              : null,
+                          suffixIconColor: AppColors.error,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _emailError != null
+                                  ? AppColors.error
+                                  : AppColors.outlineVariant,
                             ),
                           ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-
-                // Sign Up Link
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      "Don't have an account? ",
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    GestureDetector(
-                      onTap: _isLoading
-                          ? null
-                          : () {
-                              Navigator.of(context)
-                                  .pushNamed(AppRoutes.signUp);
-                            },
-                      child: Text(
-                        'Sign Up',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: Colors.blue,
-                              fontWeight: FontWeight.w600,
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _emailError != null
+                                  ? AppColors.error
+                                  : AppColors.outlineVariant,
                             ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _emailError != null
+                                  ? AppColors.error
+                                  : AppColors.primaryContainer,
+                              width: 2,
+                            ),
+                          ),
+                          filled: true,
+                          fillColor: _emailError != null
+                              ? AppColors.error.withOpacity(0.05)
+                              : AppColors.surfaceContainerLow,
+                        ),
+                      ),
+                      if (_emailError != null) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          _emailError!,
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: AppColors.error,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Password Input
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Password',
+                            style: AppTextStyles.labelBold.copyWith(
+                              color: AppColors.onSurface,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: _isLoading ? null : () {},
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            child: Text(
+                              'Forgot Password?',
+                              style: AppTextStyles.labelBold.copyWith(
+                                color: AppColors.secondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      TextField(
+                        controller: _passwordController,
+                        obscureText: !_isPasswordVisible,
+                        enabled: !_isLoading,
+                        onChanged: (_) {
+                          // Clear password error when user starts typing
+                          if (_passwordError != null) {
+                            setState(() {
+                              _passwordError = null;
+                            });
+                          }
+                        },
+                        decoration: InputDecoration(
+                          hintText: '••••••••',
+                          prefixIcon: const Icon(Icons.lock_outlined),
+                          prefixIconColor: _passwordError != null
+                              ? AppColors.error
+                              : AppColors.outline,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _isPasswordVisible
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            color: AppColors.outline,
+                            onPressed: () {
+                              setState(() {
+                                _isPasswordVisible = !_isPasswordVisible;
+                              });
+                            },
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _passwordError != null
+                                  ? AppColors.error
+                                  : AppColors.outlineVariant,
+                            ),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _passwordError != null
+                                  ? AppColors.error
+                                  : AppColors.outlineVariant,
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: _passwordError != null
+                                  ? AppColors.error
+                                  : AppColors.primaryContainer,
+                              width: 2,
+                            ),
+                          ),
+                          filled: true,
+                          fillColor: _passwordError != null
+                              ? AppColors.error.withOpacity(0.05)
+                              : AppColors.surfaceContainerLow,
+                        ),
+                      ),
+                      if (_passwordError != null) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          _passwordError!,
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: AppColors.error,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Error Message
+                  if (_errorMessage != null)
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.errorContainer,
+                        border: Border.all(color: AppColors.error),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        _errorMessage!,
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.onErrorContainer,
+                        ),
                       ),
                     ),
-                  ],
-                ),
-              ],
+                  if (_errorMessage != null) const SizedBox(height: 16),
+
+                  // Sign In Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _handleLogin,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primaryContainer,
+                        disabledBackgroundColor: AppColors.surfaceContainerHigh,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        elevation: 0,
+                        shadowColor: const Color(0x260000FF),
+                      ),
+                      child: _isLoading
+                          ? const SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  AppColors.onPrimary,
+                                ),
+                              ),
+                            )
+                          : Text(
+                              'Sign In',
+                              style: AppTextStyles.titleSmall.copyWith(
+                                color: AppColors.onPrimary,
+                              ),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // Sign Up Link
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Don't have an account? ",
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          color: AppColors.onSurfaceVariant,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: _isLoading
+                            ? null
+                            : () {
+                                Navigator.of(context)
+                                    .pushNamed(AppRoutes.signUp);
+                              },
+                        child: Text(
+                          'Sign Up',
+                          style: AppTextStyles.labelBold.copyWith(
+                            color: AppColors.secondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -231,3 +419,4 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
