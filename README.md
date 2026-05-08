@@ -1,40 +1,38 @@
 # Isango App
 
-Isango is a Flutter application for campus event discovery and submission in the UR community. The current codebase establishes the first product shell: shared visual language, route wiring, bottom navigation, and placeholder screens for the initial feature areas.
+Isango is a Flutter application for campus event discovery and submission at UR. The app features user authentication, event browsing, saving, and submission capabilities with a Material 3 design system.
 
-## Current Scope
+## Features
 
-- Material 3 app shell with Isango branding
-- Shared theme tokens for color, spacing, radii, and typography
-- Named routes for the first navigation flow
-- Bottom navigation for `Home`, `Saved`, `Submit`, and `Settings`
-- Placeholder screens that keep feature delivery moving while the real UI is implemented incrementally
+- User authentication (login/signup with university email validation)
+- Event discovery with category filtering
+- Event calendar and reminders
+- Save/bookmark events
+- Submit new events
+- User profile with role information
+- Settings management
 
 ## Project Structure
 
-```text
+```
 lib/
-  app.dart
+  app.dart - Main app configuration
+  main.dart - Entry point
   core/
-    constants/
-    theme/
-  screens/
-    home/
-    saved/
-    settings/
-    shared/
-    submit/
-  widgets/
+    constants/ - Routes and configuration
+    theme/ - Colors, spacing, typography, border radius
+  screens/ - All screen implementations
+  widgets/ - Reusable components (bottom navigation)
 ```
 
 ## Getting Started
 
-1. Install Flutter and verify it with `flutter doctor`.
-2. Fetch packages with `flutter pub get`.
-3. Run the app with `flutter run`.
+1. Run `flutter doctor` to verify Flutter installation
+2. Run `flutter pub get` to install dependencies
+3. Run `flutter run` to start the app
 
-## Next Steps
+## Build Information
 
-- Replace placeholder screens with production event discovery flows
-- Add authentication and role-aware navigation
-- Introduce real event data, persistence, and submission validation
+- Minimum Flutter version: Check pubspec.yaml
+- Supported platforms: Android, iOS, Web
+- Uses Material 3 design system
