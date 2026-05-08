@@ -37,6 +37,7 @@ migrate_working_dir/
 /ios/Flutter/ephemeral/
 /ios/Flutter/flutter_export_environment.sh
 /ios/Flutter/Generated.xcconfig
+/stitch_isango_sign_in_screen
 
 # Symbolication related
 app.*.symbols
