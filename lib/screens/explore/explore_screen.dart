@@ -13,15 +13,15 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  final List<Map<String, String>> _categories = [
-    {'name': 'Academic', 'icon': '🎓'},
-    {'name': 'Career', 'icon': '💼'},
-    {'name': 'Sports', 'icon': '⚽'},
-    {'name': 'Culture', 'icon': '🎭'},
-    {'name': 'Clubs', 'icon': '🤝'},
-    {'name': 'Wellness', 'icon': '💪'},
-    {'name': 'Arts', 'icon': '🎨'},
-    {'name': 'Technology', 'icon': '💻'},
+  final List<Map<String, dynamic>> _categories = [
+    {'name': 'Academic', 'icon': Icons.school},
+    {'name': 'Career', 'icon': Icons.work},
+    {'name': 'Sports', 'icon': Icons.sports_soccer},
+    {'name': 'Culture', 'icon': Icons.theater_comedy},
+    {'name': 'Clubs', 'icon': Icons.people},
+    {'name': 'Wellness', 'icon': Icons.fitness_center},
+    {'name': 'Arts', 'icon': Icons.palette},
+    {'name': 'Technology', 'icon': Icons.computer},
   ];
 
   @override
@@ -72,9 +72,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      category['icon'] ?? '',
-                      style: const TextStyle(fontSize: 40),
+                    Icon(
+                      category['icon'] ?? Icons.category,
+                      size: 40,
+                      color: AppColors.logisticsNavy,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
