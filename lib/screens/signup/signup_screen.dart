@@ -84,13 +84,13 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   
-                  // Full Name Field
-                  Text('Full Name', style: AppTextStyles.title),
+                  // Username or Names Field
+                  Text('Names', style: AppTextStyles.title),
                   const SizedBox(height: AppSpacing.xs),
                   TextFormField(
                     controller: _fullNameController,
                     decoration: InputDecoration(
-                      hintText: 'Enter your full name',
+                      hintText: 'Johnson Bera............',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -101,24 +101,24 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your full name';
+                        return 'Please enter your username or names';
                       }
                       if (value.length < 3) {
-                        return 'Full name must be at least 3 characters';
+                        return 'Username or names must be at least 3 characters';
                       }
                       return null;
                     },
                   ),
                   const SizedBox(height: AppSpacing.md),
                   
-                  // Email Field
-                  Text('Email Address', style: AppTextStyles.title),
+                  // University Email Field
+                  Text('University Email', style: AppTextStyles.title),
                   const SizedBox(height: AppSpacing.xs),
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      hintText: 'Enter your email',
+                      hintText: '220222222_Johnson@stud.ur.ac.rw',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -129,7 +129,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your email';
+                        return 'Please enter your university email';
                       }
                       if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
                         return 'Please enter a valid email address';
