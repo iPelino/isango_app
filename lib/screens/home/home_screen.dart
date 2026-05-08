@@ -51,12 +51,14 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.cardWhite,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.menu),
-          color: AppColors.logisticsNavy,
-          onPressed: () {
-            // TODO: Open drawer menu
-          },
+        leading: Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu),
+            color: AppColors.logisticsNavy,
+            onPressed: () {
+              Scaffold.of(context).openDrawer();
+            },
+          ),
         ),
         title: Text(
           'Isango',
@@ -76,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+      drawer: _buildDrawer(context),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -312,22 +315,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   });
                 },
                 labelStyle: AppTextStyles.title.copyWith(
-                  color:
-                      _selectedCategory == category
-                          ? AppColors.nearBlackInk
-                          : AppColors.mutedOperationalInk,
+                  color: _selectedCategory == category
+                      ? AppColors.nearBlackInk
+                      : AppColors.mutedOperationalInk,
                   fontSize: 14,
                 ),
-                backgroundColor:
-                    _selectedCategory == category
-                        ? AppColors.paleSignalBlue
-                        : AppColors.cardWhite,
+                backgroundColor: _selectedCategory == category
+                    ? AppColors.paleSignalBlue
+                    : AppColors.cardWhite,
                 selectedColor: AppColors.paleSignalBlue,
                 side: BorderSide(
-                  color:
-                      _selectedCategory == category
-                          ? Colors.transparent
-                          : AppColors.softBorder,
+                  color: _selectedCategory == category
+                      ? Colors.transparent
+                      : AppColors.softBorder,
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(24),
@@ -454,6 +454,176 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDrawer(BuildContext context) {
+    return Drawer(
+      child: Container(
+        color: AppColors.mistBackground,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            // Header
+            Container(
+              color: AppColors.logisticsNavy,
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      color: AppColors.paleSignalBlue,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.person,
+                      size: 30,
+                      color: AppColors.logisticsNavy,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    'Faustin Nyukuri',
+                    style: AppTextStyles.headline.copyWith(color: Colors.white),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    'faustin.nyukuri@student.edu',
+                    style: AppTextStyles.bodyMuted.copyWith(
+                      color: Colors.white.withOpacity(0.7),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+
+            // Menu Items
+            _buildDrawerItem(
+              context,
+              icon: Icons.event,
+              title: 'Events',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.events);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.calendar_today,
+              title: 'Calendar',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.calendar);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.notifications,
+              title: 'Reminders',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.reminders);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.explore,
+              title: 'Explore',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.explore);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.bookmark,
+              title: 'Saved Events',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.saved);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.add_circle,
+              title: 'Submit Event',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.submitEvent);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.person,
+              title: 'Profile',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.profile);
+              },
+            ),
+            _buildDrawerItem(
+              context,
+              icon: Icons.settings,
+              title: 'Settings',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, AppRoutes.settings);
+              },
+            ),
+            const Divider(),
+            _buildDrawerItem(
+              context,
+              icon: Icons.logout,
+              title: 'Log Out',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  AppRoutes.login,
+                  (route) => false,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDrawerItem(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: AppColors.logisticsNavy, size: 24),
+              const SizedBox(width: AppSpacing.md),
+              Text(
+                title,
+                style: AppTextStyles.title.copyWith(
+                  color: AppColors.logisticsNavy,
                 ),
               ),
             ],
