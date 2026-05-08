@@ -20,10 +20,13 @@ lib/
     theme/
   screens/
     home/
+    login/
     saved/
     settings/
     shared/
+    signup/
     submit/
+    verify/
   widgets/
 ```
 
