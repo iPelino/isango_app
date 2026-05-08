@@ -38,3 +38,6 @@ lib/
 - Replace placeholder screens with production event discovery flows
 - Add authentication and role-aware navigation
 - Introduce real event data, persistence, and submission validation
+
+
+Ai used in building login,signup and email verification

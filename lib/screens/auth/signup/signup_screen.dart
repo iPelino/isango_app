@@ -3,6 +3,7 @@ import 'package:isango_app/core/constants/app_routes.dart';
 import 'package:isango_app/core/theme/app_colors.dart';
 import 'package:isango_app/core/theme/app_spacing.dart';
 import 'package:isango_app/core/theme/app_text_styles.dart';
+import 'package:isango_app/core/validators/auth_validators.dart';
 import 'package:isango_app/widgets/auth/auth_button.dart';
 import 'package:isango_app/widgets/auth/auth_text_field.dart';
 
@@ -48,26 +49,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (_fullNameController.text.isEmpty) {
       setState(() => _fullNameError = 'Full name is required');
       isValid = false;
-    } else if (_fullNameController.text.length < 2) {
+    } else if (_fullNameController.text.trim().length < 2) {
       setState(() => _fullNameError = 'Please enter a valid name');
       isValid = false;
     }
 
     // Email validation
-    if (_emailController.text.isEmpty) {
-      setState(() => _emailError = 'University email is required');
-      isValid = false;
-    } else if (!_isValidEmail(_emailController.text)) {
-      setState(() => _emailError = 'Please use a valid university email address');
+    _emailError = AuthValidators.validateEmail(_emailController.text);
+    if (_emailError != null) {
       isValid = false;
     }
 
     // Password validation
-    if (_passwordController.text.isEmpty) {
-      setState(() => _passwordError = 'Password is required');
-      isValid = false;
-    } else if (_passwordController.text.length < 8) {
-      setState(() => _passwordError = 'Password must be at least 8 characters');
+    _passwordError = AuthValidators.validatePassword(_passwordController.text);
+    if (_passwordError != null) {
       isValid = false;
     }
 
@@ -83,11 +78,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (isValid) {
       _performSignUp();
     }
-  }
-
-  bool _isValidEmail(String email) {
-    // Simple email validation - checks for basic university email pattern
-    return email.contains('@') && email.contains('.');
   }
 
   void _performSignUp() async {
