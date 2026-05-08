@@ -11,4 +11,6 @@ class AppColors {
   static const safetyOrange = Color(0xFFFD761A);
   static const criticalRed = Color(0xFFBA1A1A);
   static const softBorder = Color(0xFFE2E8F0);
+  static const authBackground = Color(0xFFEEF2FF);
+  static const tealActive = Color(0xFF00BFA5);
 }
