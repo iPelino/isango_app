@@ -27,10 +27,10 @@ class IsangoPlaceholderScreen extends StatelessWidget {
           : null,
       body: Center(
         child: Padding(
-          padding: const EdgeInsetsGeometry.all(AppSpacing.page),
+          padding: const EdgeInsets.all(AppSpacing.page),
           child: Container(
             width: 420,
-            padding: const EdgeInsetsGeometry.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
               color: AppColors.cardWhite,
               borderRadius: BorderRadius.circular(16),
