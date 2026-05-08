@@ -66,162 +66,170 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
           color: AppColors.logisticsNavy,
         ),
         title: const Text('Verify Email'),
-        titleTextStyle: AppTextStyles.headline,
+        titleTextStyle: AppTextStyles.title.copyWith(
+          fontWeight: FontWeight.w600,
+          color: AppColors.nearBlackInk,
+        ),
         centerTitle: true,
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(
+            height: 1,
+            color: AppColors.softBorder.withOpacity(0.6),
+          ),
+        ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.page,
-              vertical: AppSpacing.lg,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: Column(
-                children: [
-                  // Status Panel
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.lg),
-                    decoration: BoxDecoration(
-                      color: AppColors.cardWhite,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.softBorder),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        // Email Icon in Circle
-                        Container(
-                          width: 64,
-                          height: 64,
-                          decoration: BoxDecoration(
-                            color: AppColors.paleSignalBlue,
-                            borderRadius: BorderRadius.circular(32),
+        child: Container(
+          color: AppColors.mistBackground,
+          width: double.infinity,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.page,
+                vertical: AppSpacing.lg,
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(AppSpacing.lg),
+                      decoration: BoxDecoration(
+                        color: AppColors.cardWhite,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.softBorder),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.05),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
                           ),
-                          child: const Center(
-                            child: Icon(
-                              Icons.mail_outline_rounded,
-                              size: 32,
-                              color: AppColors.logisticsNavy,
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 64,
+                            height: 64,
+                            decoration: BoxDecoration(
+                              color: AppColors.paleSignalBlue,
+                              borderRadius: BorderRadius.circular(32),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.mark_email_unread_rounded,
+                                size: 32,
+                                color: AppColors.logisticsNavy,
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-
-                        // Verification Pending
-                        Text(
-                          'Verification Pending',
-                          style: AppTextStyles.headline,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: AppSpacing.sm),
-
-                        // Description
-                        Text(
-                          'We\'ve sent a verification link to your student email. Please check your inbox to activate your account.',
-                          style: AppTextStyles.bodyMuted,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  // Why it Matters Block
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    decoration: BoxDecoration(
-                      color: AppColors.cardWhite,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.softBorder),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.only(top: 4),
-                          child: Icon(
-                            Icons.verified_rounded,
-                            color: AppColors.commandBlue,
-                            size: 24,
+                          const SizedBox(height: AppSpacing.md),
+                          Text(
+                            'Verification Pending',
+                            style: AppTextStyles.headline.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Why verify your email?',
-                                style: AppTextStyles.title.copyWith(
-                                  fontWeight: FontWeight.w600,
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            'We\'ve sent a verification link to your student email. Please check your inbox to activate your account.',
+                            style: AppTextStyles.body.copyWith(
+                              color: AppColors.mutedOperationalInk,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    Container(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      decoration: BoxDecoration(
+                        color: AppColors.mistBackground,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: AppColors.softBorder),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(top: 4),
+                            child: Icon(
+                              Icons.verified_rounded,
+                              color: AppColors.commandBlue,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Why verify your email?',
+                                  style: AppTextStyles.title.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: AppSpacing.xs),
-                              Text(
-                                'Verification helps unlock trusted account capabilities like RSVPing to exclusive events and receiving priority notifications. Please note that event publishing is reserved for approved roles such as staff, club executives, and class representatives.',
-                                style: AppTextStyles.bodyMuted,
-                              ),
-                            ],
+                                const SizedBox(height: AppSpacing.xs),
+                                Text(
+                                  'Verification helps unlock trusted account capabilities like RSVPing to exclusive events and receiving priority notifications. Please note that event publishing is reserved for approved roles such as staff, club executives, and class representatives.',
+                                  style: AppTextStyles.body.copyWith(
+                                    color: AppColors.mutedOperationalInk,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+                    AuthButton(
+                      label: 'Resend Verification Email',
+                      icon: Icons.send_rounded,
+                      isLoading: _isResending,
+                      onPressed: _resendCountdown <= 0 ? _resendVerificationEmail : null,
+                    ),
+                    if (_resendCountdown > 0) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        'You can resend in $_resendCountdown seconds',
+                        style: AppTextStyles.label.copyWith(
+                          color: AppColors.mutedOperationalInk,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.xl),
+                    Text(
+                      'Can\'t find the email? Check your spam folder or try resending in 2 minutes.',
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.body.copyWith(
+                        color: AppColors.mutedOperationalInk,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+                        },
+                        child: Text(
+                          'Continue to Home',
+                          style: AppTextStyles.label.copyWith(
+                            color: AppColors.commandBlue,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-
-                  // Action Buttons
-                  AuthButton(
-                    label: 'Resend Verification Email',
-                    icon: Icons.send_rounded,
-                    isLoading: _isResending,
-                    onPressed: _resendCountdown <= 0 ? _resendVerificationEmail : null,
-                  ),
-
-                  if (_resendCountdown > 0) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'You can resend in $_resendCountdown seconds',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.mutedOperationalInk,
                       ),
                     ),
                   ],
-
-                  const Spacer(flex: 1),
-
-                  // Support Text
-                  Text(
-                    'Can\'t find the email? Check your spam folder or try resending in 2 minutes.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyMuted.copyWith(
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  // Continue to Home Button (after verified)
-                  TextButton(
-                    onPressed: () {
-                      // In a real app, you'd check if email is verified first
-                      Navigator.of(context).pushReplacementNamed(AppRoutes.home);
-                    },
-                    child: Text(
-                      'Continue to Home',
-                      style: AppTextStyles.label.copyWith(
-                        color: AppColors.commandBlue,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

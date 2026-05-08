@@ -40,4 +40,4 @@ lib/
 - Introduce real event data, persistence, and submission validation
 
 
-Ai used in building login,signup and email verification
+Ai used in building login,signup and email verification screens, including input validations
