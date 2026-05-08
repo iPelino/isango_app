@@ -11,17 +11,36 @@ class IsangoPlaceholderScreen extends StatelessWidget {
     required this.message,
     this.currentIndex,
     this.showBottomNavigation = false,
+    this.actionLabel,
+    this.actionTooltip,
+    this.actionIcon,
+    this.onActionPressed,
   });
 
   final String title;
   final String message;
   final int? currentIndex;
   final bool showBottomNavigation;
+  final String? actionLabel;
+  final String? actionTooltip;
+  final IconData? actionIcon;
+  final VoidCallback? onActionPressed;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(
+        title: Text(title),
+        actions: actionIcon != null && onActionPressed != null
+            ? [
+                IconButton(
+                  icon: Icon(actionIcon),
+                  tooltip: actionTooltip,
+                  onPressed: onActionPressed,
+                ),
+              ]
+            : null,
+      ),
       bottomNavigationBar: showBottomNavigation && currentIndex != null
           ? IsangoBottomNavigation(currentIndex: currentIndex!)
           : null,
@@ -43,6 +62,23 @@ class IsangoPlaceholderScreen extends StatelessWidget {
                 Text(title, style: AppTextStyles.headline),
                 const SizedBox(height: AppSpacing.sm),
                 Text(message, style: AppTextStyles.bodyMuted),
+                if (onActionPressed != null && actionLabel != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: onActionPressed,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.logisticsNavy,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: Text(actionLabel!, style: const TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

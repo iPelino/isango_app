@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up / Login</title>
+  <style>
+    :root {
+      --bg-start: #3b4cca;
+      --bg-end: #5e2bed;
+      --card: rgba(255, 255, 255, 0.98);
+      --text: #1e213a;
+      --muted: #6c709a;
+      --accent: #5b4bff;
+      --danger: #e63946;
+      --input-border: #d9dbea;
+      --shadow: 0 24px 80px rgba(47, 49, 84, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.18), transparent 20%),
+                  linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .page-shell {
+      width: min(100%, 520px);
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .content {
+      padding: 36px 36px 28px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 2.4vw, 2.6rem);
+      letter-spacing: -0.04em;
+    }
+
+    .page-subtitle {
+      margin: 12px 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--input-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus {
+      border-color: rgba(91, 75, 255, 0.8);
+      box-shadow: 0 0 0 4px rgba(91, 75, 255, 0.12);
+    }
+
+    .hint {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .error {
+      margin-top: 8px;
+      color: var(--danger);
+      font-size: 0.88rem;
+      min-height: 1.12em;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #5c4bff, #3d69ff);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 36px rgba(91, 75, 255, 0.32);
+    }
+
+    .footer-text {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .footer-text a {
+      color: #4a3bff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-wrapper {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .page-card {
+      position: absolute;
+      inset: 0;
+      padding: 36px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      backface-visibility: hidden;
+    }
+
+    .page-card.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(40px);
+    }
+
+    .page-card.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 20px;
+      }
+
+      .page-shell {
+        width: 100%;
+        border-radius: 24px;
+      }
+
+      .content {
+        padding: 28px 24px 24px;
+      }
+
+      .page-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-wrapper">
+      <section class="page-card active" id="signupPage">
+        <div class="content">
+          <h1 class="page-title">Create Account</h1>
+          <p class="page-subtitle">Join your campus community to never miss an event.</p>
+          <form id="signupForm" novalidate>
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input type="text" id="signupName" name="fullname" placeholder="John Doe" autocomplete="name" />
+              <div class="error" id="signupNameError"></div>
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">University Email</label>
+              <input type="email" id="signupEmail" name="email" placeholder="student@gmail.com" autocomplete="email" />
+              <div class="hint">Please use a valid university email address</div>
+              <div class="error" id="signupEmailError"></div>
+            </div>
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" name="password" autocomplete="new-password" />
+              <div class="error" id="signupPasswordError"></div>
+            </div>
+            <div class="form-group">
+              <label for="signupConfirmPassword">Confirm Password</label>
+              <input type="password" id="signupConfirmPassword" name="confirmPassword" autocomplete="new-password" />
+              <div class="error" id="signupConfirmPasswordError"></div>
+            </div>
+            <button type="submit" class="submit-button">Create Account →</button>
+          </form>
+          <p class="footer-text">We will send you a verification link to your email after you sign up.</p>
+        </div>
+      </section>
+
+      <section class="page-card hidden" id="loginPage">
+        <div class="content">
+          <h1 class="page-title">Welcome Back</h1>
+          <p class="page-subtitle">Sign in to access campus events</p>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" name="email" autocomplete="username" />
+              <div class="error" id="loginEmailError"></div>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" name="password" autocomplete="current-password" />
+              <div class="error" id="loginPasswordError"></div>
+            </div>
+            <button type="submit" class="submit-button">Log In →</button>
+          </form>
+          <p class="footer-text">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const signupPage = document.getElementById('signupPage');
+    const loginPage = document.getElementById('loginPage');
+    const showSignup = document.getElementById('showSignup');
+
+    function showPage(pageToShow) {
+      if (pageToShow === 'login') {
+        signupPage.classList.add('hidden');
+        signupPage.classList.remove('active');
+        loginPage.classList.remove('hidden');
+        loginPage.classList.add('active');
+      } else {
+        loginPage.classList.add('hidden');
+        loginPage.classList.remove('active');
+        signupPage.classList.remove('hidden');
+        signupPage.classList.add('active');
+      }
+    }
+
+    showSignup.addEventListener('click', function(event) {
+      event.preventDefault();
+      showPage('signup');
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      clearErrors('signup');
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      let valid = true;
+
+      if (!name) {
+        setError('signupNameError', 'Please enter your full name.');
+        valid = false;
+      }
+      if (!email) {
+        setError('signupEmailError', 'Please enter your university email.');
+        valid = false;
+      } else if (!isValidEmail(email)) {
+        setError('signupEmailError', 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (!password) {
+        setError('signupPasswordError', 'Please create a password.');
+        valid = false;
+      }
+      if (!confirmPassword) {
+        setError('signupConfirmPasswordError', 'Please confirm your password.');
+        valid = false;
+      } else if (password && password !== confirmPassword) {
+        setError('signupConfirmPasswordError', 'Passwords do not match.');
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Account created successfully!');
+        document.getElementById('signupForm').reset();
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      clearErrors('login');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      let valid = true;
+
+      if (!email) {
+        setError('loginEmailError', 'Email is required.');
+        valid = false;
+      } else if (!isValidEmail(email)) {
+        setError('loginEmailError', 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (!password) {
+        setError('loginPasswordError', 'Password is required.');
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Logged in successfully!');
+        document.getElementById('loginForm').reset();
+      }
+    });
+
+    function setError(fieldId, message) {
+      document.getElementById(fieldId).textContent = message;
+    }
+
+    function clearErrors(formPrefix) {
+      const errorIds = formPrefix === 'signup'
+        ? ['signupNameError', 'signupEmailError', 'signupPasswordError', 'signupConfirmPasswordError']
+        : ['loginEmailError', 'loginPasswordError'];
+      errorIds.forEach(id => document.getElementById(id).textContent = '');
+    }
+
+    function isValidEmail(email) {
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return pattern.test(email);
+    }
+  </script>
+</body>
+</html>
