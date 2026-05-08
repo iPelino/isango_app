@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:isango_app/screens/auth/sign_in_screen.dart';
+import 'package:isango_app/screens/auth/sign_up_screen.dart';
+import 'package:isango_app/screens/event_details/event_details_screen.dart';
 import 'package:isango_app/screens/home/home_screen.dart';
 import 'package:isango_app/screens/saved/saved_screen.dart';
 import 'package:isango_app/screens/settings/settings_screen.dart';
@@ -16,16 +19,24 @@ class IsangoApp extends StatelessWidget {
       title: 'Isango',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      initialRoute: AppRoutes.home,
+      initialRoute: AppRoutes.login,
       routes: {
+        AppRoutes.login: (context) => const SignInScreen(),
+        AppRoutes.signUp: (context) => const SignUpScreen(),
         AppRoutes.home: (context) => const HomeScreen(),
-        AppRoutes.saved:(context) => const SavedScreen(),
-        AppRoutes.submitEvent:(context) => const SubmitScreen(),
-        AppRoutes.settings:(context) => const SettingsScreen(),
-
-
+        AppRoutes.saved: (context) => const SavedScreen(),
+        AppRoutes.submitEvent: (context) => const SubmitScreen(),
+        AppRoutes.settings: (context) => const SettingsScreen(),
       },
-
+      onGenerateRoute: (settings) {
+        if (settings.name == AppRoutes.eventDetail) {
+          final event = settings.arguments as Map<String, String>?;
+          return MaterialPageRoute(
+            builder: (context) => EventDetailsScreen(event: event),
+          );
+        }
+        return null;
+      },
     );
   }
 }
