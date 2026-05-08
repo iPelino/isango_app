@@ -64,8 +64,8 @@ Closes #1 – Implements the complete authentication system (sign up, sign in, p
 **Email Validation**
 
 - Only University of Rwanda student emails are allowed.
-- Regex enforced: `^[a-zA-Z]+_[0-9]+@stud\.ur\.ac\.rw$`
-- Example: `esther_222012345@stud.ur.ac.rw`
+- Regex enforced: `^[a-zA-Z]+_[0-9]+@\gmail\.com\`
+- Example: `sezeranoplacide22@gmail.com`
 
 **Password Requirements**
 
@@ -86,7 +86,7 @@ Validation is enforced both in the UI (live strength bar) and by the form valida
   - 10 widget tests
   - Covers:
     - Email and password validation
-    - UR email format enforcement
+    - email format enforcement
     - Password strength enforcement
     - Auth success and failure cases
     - Loading and error states
@@ -96,7 +96,7 @@ Validation is enforced both in the UI (live strength bar) and by the form valida
   - 15 widget tests
   - Covers:
     - Required fields validation
-    - UR email format enforcement
+    - email format enforcement
     - Password strength and confirmation
     - Successful sign-up
     - Duplicate email error
@@ -125,7 +125,7 @@ Validation is enforced both in the UI (live strength bar) and by the form valida
 ## Checklist
 
 - [x] All authentication screens implemented and wired
-- [x] UR email and password validation enforced
+- [x] email and password validation enforced
 - [x] OTP password reset flow implemented
 - [x] Local storage for user accounts (SharedPreferences)
 - [x] Navigation between all auth screens
