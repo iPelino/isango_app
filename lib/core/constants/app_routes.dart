@@ -1,5 +1,5 @@
 class AppRoutes {
-  static const login = '/login';
+   static const login = '/login';
   static const signUp = '/signup';
   static const verifyEmail = '/verify-email';
   static const home = '/';
@@ -8,6 +8,6 @@ class AppRoutes {
   static const saved = '/saved';
   static const profile = '/profile';
   static const settings = '/settings';
-
+  
 
 }
