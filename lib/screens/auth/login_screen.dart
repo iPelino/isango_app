@@ -16,6 +16,12 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  bool _isUniversityEmail(String email) {
+    final normalized = email.trim().toLowerCase();
+    final pattern = RegExp(r'^[a-z]+_[a-z0-9]+@stud\.ur\.ac\.rw$');
+    return pattern.hasMatch(normalized);
+  }
+
   @override
   void dispose() {
     _emailController.dispose();
@@ -60,15 +66,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
-                        labelText: 'Email address',
-                        hintText: 'name@ur.ac.rw',
+                        labelText: 'University email',
+                        hintText: 'firstname_registrationnumber@stud.ur.ac.rw',
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Email is required';
+                          return 'University email is required';
                         }
-                        if (!value.contains('@')) {
-                          return 'Enter a valid email';
+                        if (!_isUniversityEmail(value)) {
+                          return 'Use: firstname_registrationnumber@stud.ur.ac.rw';
                         }
                         return null;
                       },

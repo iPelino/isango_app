@@ -29,8 +29,18 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
-      Navigator.pushReplacementNamed(context, AppRoutes.home);
+      Navigator.pushReplacementNamed(
+        context,
+        AppRoutes.verifyEmail,
+        arguments: _emailController.text.trim(),
+      );
     }
+  }
+
+  bool _isUniversityEmail(String email) {
+    final normalized = email.trim().toLowerCase();
+    final pattern = RegExp(r'^[a-z]+_[a-z0-9]+@stud\.ur\.ac\.rw$');
+    return pattern.hasMatch(normalized);
   }
 
   @override
@@ -78,15 +88,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
-                        labelText: 'Email address',
-                        hintText: 'name@ur.ac.rw',
+                        labelText: 'University email',
+                        hintText: 'firstname_registrationnumber@stud.ur.ac.rw',
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Email is required';
+                          return 'University email is required';
                         }
-                        if (!value.contains('@')) {
-                          return 'Enter a valid email';
+                        if (!_isUniversityEmail(value)) {
+                          return 'Use: firstname_registrationnumber@stud.ur.ac.rw';
                         }
                         return null;
                       },
