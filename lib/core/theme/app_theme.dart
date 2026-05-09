@@ -55,10 +55,6 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 14
-        fillColor: AppColors.cardWhite,
-        contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 12
       ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadii.input),
@@ -72,7 +68,6 @@ class AppTheme {
           borderRadius: BorderRadius.circular(AppRadii.input),
           borderSide: const BorderSide(
               color: AppColors.deepNavy,
-              color: AppColors.logisticsNavy,
               width: 2
           ),
         ),
@@ -88,7 +83,6 @@ class AppTheme {
           borderSide: const BorderSide(
               color: AppColors.criticalRed,
               width: 2,
-              color: AppColors.criticalRed
           ),
         ),),
       textTheme: const TextTheme(
