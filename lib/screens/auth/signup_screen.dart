@@ -26,18 +26,71 @@ class _SignupScreenState extends State<SignupScreen> {
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
+  bool _nameHasInteracted = false;
+  bool _emailHasInteracted = false;
+  bool _passwordHasInteracted = false;
+  bool _confirmPasswordHasInteracted = false;
+  bool _hasSubmitted = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   bool _isSubmitting = false;
 
+  String? get _nameError {
+    if (!_nameHasInteracted && !_hasSubmitted) {
+      return null;
+    }
+
+    if (_nameController.text.trim().isEmpty) {
+      return 'Please enter your full name';
+    }
+
+    return null;
+  }
+
   String? get _emailError {
+    if (!_emailHasInteracted && !_hasSubmitted) {
+      return null;
+    }
+
     final value = _emailController.text.trim().toLowerCase();
     if (value.isEmpty) {
-      return null;
+      return 'Please enter your university email';
     }
     if (!_isUniversityEmail(value)) {
       return 'Please use a valid university email address';
     }
+    return null;
+  }
+
+  String? get _passwordError {
+    if (!_passwordHasInteracted && !_hasSubmitted) {
+      return null;
+    }
+
+    final value = _passwordController.text;
+    if (value.isEmpty) {
+      return 'Please enter a password';
+    }
+    if (value.length < 6) {
+      return 'Password must be at least 6 characters';
+    }
+
+    return null;
+  }
+
+  String? get _confirmPasswordError {
+    if (!_confirmPasswordHasInteracted && !_hasSubmitted) {
+      return null;
+    }
+
+    final value = _confirmPasswordController.text;
+    if (value.isEmpty) {
+      return 'Please confirm your password';
+    }
+    if (value != _passwordController.text) {
+      return 'Passwords do not match';
+    }
+
     return null;
   }
 
@@ -52,13 +105,18 @@ class _SignupScreenState extends State<SignupScreen> {
 
   Future<void> _handleCreateAccount() async {
     FocusScope.of(context).unfocus();
-    setState(() {});
+    setState(() {
+      _hasSubmitted = true;
+      _nameHasInteracted = true;
+      _emailHasInteracted = true;
+      _passwordHasInteracted = true;
+      _confirmPasswordHasInteracted = true;
+    });
 
-    if (_nameController.text.trim().isEmpty ||
-        _emailController.text.trim().isEmpty ||
-        _passwordController.text.isEmpty ||
-        _confirmPasswordController.text.isEmpty ||
+    if (_nameError != null ||
         _emailError != null ||
+        _passwordError != null ||
+        _confirmPasswordError != null ||
         widget.onCreateAccount == null) {
       return;
     }
@@ -149,17 +207,26 @@ class _SignupScreenState extends State<SignupScreen> {
                           controller: _nameController,
                           hintText: 'Ndinayo',
                           prefixIcon: Icons.person_outline,
-                          onChanged: (_) => setState(() {}),
+                          errorText: _nameError,
+                          onChanged: (_) {
+                            setState(() {
+                              _nameHasInteracted = true;
+                            });
+                          },
                         ),
                         const SizedBox(height: 18),
                         _AuthTextField(
                           label: 'University Email',
                           controller: _emailController,
-                          hintText: 'student@gmail.com',
+                          hintText: 'student@university.edu',
                           prefixIcon: Icons.mail_outline,
                           errorText: _emailError,
                           keyboardType: TextInputType.emailAddress,
-                          onChanged: (_) => setState(() {}),
+                          onChanged: (_) {
+                            setState(() {
+                              _emailHasInteracted = true;
+                            });
+                          },
                         ),
                         const SizedBox(height: 18),
                         _AuthTextField(
@@ -167,6 +234,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           controller: _passwordController,
                           hintText: '********',
                           prefixIcon: Icons.lock_outline,
+                          errorText: _passwordError,
                           obscureText: _obscurePassword,
                           showVisibilityToggle: true,
                           onToggleVisibility: () {
@@ -174,7 +242,11 @@ class _SignupScreenState extends State<SignupScreen> {
                               _obscurePassword = !_obscurePassword;
                             });
                           },
-                          onChanged: (_) => setState(() {}),
+                          onChanged: (_) {
+                            setState(() {
+                              _passwordHasInteracted = true;
+                            });
+                          },
                         ),
                         const SizedBox(height: 18),
                         _AuthTextField(
@@ -182,6 +254,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           controller: _confirmPasswordController,
                           hintText: '********',
                           prefixIcon: Icons.lock_clock_outlined,
+                          errorText: _confirmPasswordError,
                           obscureText: _obscureConfirmPassword,
                           showVisibilityToggle: false,
                           onToggleVisibility: () {
@@ -190,7 +263,11 @@ class _SignupScreenState extends State<SignupScreen> {
                                   !_obscureConfirmPassword;
                             });
                           },
-                          onChanged: (_) => setState(() {}),
+                          onChanged: (_) {
+                            setState(() {
+                              _confirmPasswordHasInteracted = true;
+                            });
+                          },
                         ),
                         const SizedBox(height: 28),
                         SizedBox(
@@ -203,8 +280,9 @@ class _SignupScreenState extends State<SignupScreen> {
                               backgroundColor: _AuthPalette.primary,
                               foregroundColor: Colors.white,
                               elevation: 8,
-                              shadowColor:
-                                  _AuthPalette.primary.withOpacity(0.35),
+                              shadowColor: _AuthPalette.primary.withValues(
+                                alpha: 0.35,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                               ),

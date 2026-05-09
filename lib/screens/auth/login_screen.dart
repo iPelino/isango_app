@@ -25,10 +25,15 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
+  bool _emailHasInteracted = false;
   bool _obscurePassword = true;
   bool _isSubmitting = false;
 
   String? get _emailError {
+    if (!_emailHasInteracted) {
+      return null;
+    }
+
     final value = _emailController.text.trim().toLowerCase();
     if (value.isEmpty) {
       return null;
@@ -48,7 +53,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _handleSignIn() async {
     FocusScope.of(context).unfocus();
-    setState(() {});
+    setState(() {
+      _emailHasInteracted = true;
+    });
 
     if (_emailController.text.trim().isEmpty ||
         _passwordController.text.isEmpty ||
@@ -139,11 +146,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     _AuthTextField(
                       label: 'Email Address',
                       controller: _emailController,
-                      hintText: 'student@domain',
+                      hintText: 'student@university.edu',
                       prefixIcon: Icons.mail_outline,
                       errorText: _emailError,
                       keyboardType: TextInputType.emailAddress,
-                      onChanged: (_) => setState(() {}),
+                      onChanged: (_) {
+                        setState(() {
+                          _emailHasInteracted = true;
+                        });
+                      },
                     ),
                     const SizedBox(height: 12),
                     _AuthTextField(
@@ -172,7 +183,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           backgroundColor: _AuthPalette.primary,
                           foregroundColor: Colors.white,
                           elevation: 8,
-                          shadowColor: _AuthPalette.primary.withOpacity(0.35),
+                          shadowColor: _AuthPalette.primary.withValues(
+                            alpha: 0.35,
+                          ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(18),
                           ),
